@@ -127,6 +127,26 @@ def churn_por(lake_dir, filas: str, columnas: str) -> pd.DataFrame:
     return t.reindex([r for r in RANGOS_EDAD + [SIN_DATO] if r in t.index]) if filas == "rango_edad" else t
 
 
+def prueba_churn(lake_dir=None, columnas=("ciudad", "rango_edad", "plataforma_principal")) -> pd.DataFrame:
+    """¿La tasa de churn a 90 días cambia por grupo? Chi-cuadrado de independencia grupo × churn.
+
+    Se hace con los tres cortes y solo con septiembre. Con los tres cortes un mismo cliente aparece
+    varias veces (observaciones no independientes), así que ese p es aproximado; septiembre tiene
+    una fila por cliente y sirve de control.
+    """
+    F = io.read(lake_dir or config.LAKE_DIR, "gold", "features")
+    tr = F[F.conjunto == "entrenamiento"].assign(rango_edad=lambda d: rango_edad(d["edad"]))
+    tr["fecha_corte"] = pd.to_datetime(tr["fecha_corte"])
+    filas = []
+    for nombre, d in [("3 cortes", tr), ("solo septiembre", tr[tr.fecha_corte == "2025-09-30"])]:
+        for col in columnas:
+            tasas = d.groupby(col)["churn_90d"].mean() * 100
+            p = chi2_contingency(pd.crosstab(d[col], d["churn_90d"]))[1]
+            filas.append({"datos": nombre, "variable": col, "p": p, "tasa_min_%": tasas.min(),
+                          "tasa_max_%": tasas.max(), "grupo_mas_alto": tasas.idxmax()})
+    return pd.DataFrame(filas).set_index(["datos", "variable"])
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
@@ -138,3 +158,4 @@ if __name__ == "__main__":
     for c in ("rango_edad", "ciudad", "periodo"):
         print(motivos(b, c)[1])
     print(palancas(sc).round(2))
+    print(prueba_churn().round(3))

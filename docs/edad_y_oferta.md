@@ -80,6 +80,22 @@ lista en la misma proporción que en la base.
 - Ciudad: entre 0,84 (Cali) y 1,13 (Bucaramanga). Bogotá es el 41 % de la lista porque es el 40 % de la base.
 - Plataforma: Android 1,45, iOS 0,48 y Web 0,74. Es la única variable de perfil que cambia la composición de la lista.
 
+### Ninguna edad ni ciudad se va más que las demás
+
+La pregunta directa de negocio era cuál edad y cuáles ciudades están más afectadas. Prueba chi-cuadrado grupo × churn
+(`oferta.prueba_churn`), con los tres cortes y solo con septiembre. Con los tres cortes un mismo cliente aparece varias
+veces, así que ese p es aproximado; septiembre tiene una fila por cliente y sirve de control.
+
+| Variable | Churn más bajo → más alto | p (3 cortes) | p (septiembre) |
+|---|---|---|---|
+| Ciudad | Bucaramanga 11,1 % → Pereira 16,1 % | 0,36 | 0,10 |
+| Rango de edad | 65+ 8,2 % → 18-24 15,2 % | 0,39 | 0,72 |
+| Plataforma | iOS 9,6 % → Android 16,5 % | < 0,001 | < 0,001 |
+
+Pereira, Medellín y los jóvenes de 18-24 aparecen arriba, pero la diferencia frente a los demás cabe dentro del azar con
+estos tamaños de grupo. En septiembre Pereira llega a 21 %, aunque sigue sin ser concluyente (p = 0,10): es algo para
+vigilar en los próximos cortes, no para decidir. La plataforma es la única variable de perfil con una diferencia clara.
+
 ### Los motivos de baja no cambian por edad ni por ciudad
 
 Prueba chi-cuadrado de independencia sobre las 956 bajas de 2025 con motivo. Solo entran a la prueba los grupos con al
@@ -111,9 +127,17 @@ A cada cliente de la lista le asigno una palanca según su señal más accionabl
 La proporción de la palanca 1 es parecida en todas las edades (entre 57 % y 63 % en los grupos con más de 50 clientes
 en la lista). Por ciudad va de 46 % en Pereira a 73 % en Cali.
 
-Hay un dato útil para el canal de contacto: los clientes de 18-24 en Android tienen la tasa de churn más alta
-(20,5 %, frente a 13,5 % del total en entrenamiento). Para ellos, un aviso dentro de la app sobre el arreglo de la
-5.4.0 probablemente funcione mejor que una llamada.
+### Para qué sí sirven la edad y la ciudad
+
+No para el contenido de la oferta, pero sí para operar la campaña. Son pistas, no conclusiones:
+
+- **Volumen:** Bogotá tiene 214 de los 522 clientes a llamar porque concentra la base, no porque se vaya más. Es donde el
+  equipo de retención necesita más capacidad.
+- **Cali:** es donde más pesa el fallo de la app (73 % de su lista tiene la palanca 1 y el 31 % de sus bajas de 2025 son
+  por problemas técnicos). Si el arreglo de la 5.4.0 se libera por etapas, conviene empezar por Cali.
+- **Jóvenes en Android:** los de 18-24 tienen la tasa de churn más alta (20,5 %, frente a 13,5 % del total), pero dentro
+  de Android la edad no es significativa (p = 0,12). Vale la pena probar con ellos un aviso dentro de la app en lugar de
+  una llamada, midiendo con grupo de control, sin darlo por hecho.
 
 ## Qué cambio y qué no
 
