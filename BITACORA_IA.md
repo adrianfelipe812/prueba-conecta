@@ -19,7 +19,13 @@ Herramienta principal: Claude (Claude Code).
 | 2026-11-22 | ~13:00 – 13:20 | 0,3 | Revisión de confidencialidad: retirar textos de tickets y filas de datos, y limpiar el historial público |
 | 2026-11-22 | ~13:20 – 13:30 | 0,2 | Ajustes de la guía de sustentación y prueba de Elastic Net frente a Ridge y Lasso |
 
-**Total aproximado: 3,9 horas.**
+**Total aproximado: 3,9 horas** hasta la entrega.
+
+Después de la entrega:
+
+| Fecha | Sesión | Horas | Actividad |
+|---|---|---|---|
+| 2026-12-01 | — | 0,5 | Revisión de edad (rangos, k-anonimato) y de la oferta por edad, ciudad y palanca; notebook 04 y documentación |
 
 ## Momentos importantes
 
@@ -119,3 +125,9 @@ Herramienta principal: Claude (Claude Code).
 - **Qué se probó:** las tres con el mismo protocolo (dos pliegues temporales, calibración, valor neto) en `conecta/experimento_elasticnet.py`. Elastic Net con 25 % de L1 llegó a 35,2 % del máximo, frente a 34,2 % de Lasso y 34,1 % de Ridge; el ensamble elegido sigue arriba (36,5 %).
 - **Qué decidí:** mantener Lasso. La ventaja de Elastic Net es pequeña, está inflada porque elegí la mejor de tres mezclas mirando la validación, y agrega un hiperparámetro que no conviene afinar con dos pliegues.
 
+### 16. Edad, ciudad y oferta (después de la entrega)
+- **Qué pregunté:** si la edad y la ciudad servían para que la empresa adaptara la oferta de retención (por ejemplo, una oferta para jóvenes si la mayoría de la lista lo fuera), y por qué no pasar la edad a rangos para no tener problemas de protección de datos.
+- **Qué hizo la IA:** en vez de suponer la respuesta, armó dos pruebas. La primera compara edad exacta, rangos y sin edad con el mismo protocolo con el que elegí el modelo, con un control que verifica que la variante con edad exacta reproduce el modelo entregado. La segunda revisa si la lista de llamadas está sesgada hacia algún grupo y si los motivos de baja cambian por edad o ciudad (chi-cuadrado con V de Cramér). También midió el k-anonimato para cuantificar el riesgo de reidentificación.
+- **Qué encontramos:** la edad exacta no aporta (las tres variantes empatan) y con rangos los clientes únicos por perfil bajan de 32 % a 4 %. La lista se parece a la base en edad y ciudad, y los motivos no cambian entre esos grupos; sí cambian con el lanzamiento de la 5.4.0.
+- **Qué decidí:** recomendar rangos de edad desde silver para la próxima versión, sin tocar el modelo ni las predicciones entregadas, y segmentar la oferta por la señal del cliente (palanca). La edad y la ciudad quedan para elegir el canal y el tono.
+- **Qué corregí al revisarlo:** en la primera versión, los 17 clientes de la lista sin edad válida se perdían en los conteos por edad; ahora aparecen como "sin dato". También pedí que el modelo entregado no cambiara: la mejora es de protección de datos, no de desempeño.

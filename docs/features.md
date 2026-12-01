@@ -5,7 +5,7 @@ Todas se calculan **al corte** (point-in-time) con `conecta.gold.features_corte`
 | Grupo | Variable | Definición |
 |---|---|---|
 | Perfil | `antiguedad_dias` | Días desde el alta |
-| | `edad`, `flag_edad_invalida` | Edad (NaN si era centinela 0/99/999) y bandera |
+| | `edad`, `flag_edad_invalida` | Edad (NaN si era centinela 0/99/999) y bandera. No aporta a la decisión; para la próxima versión se recomienda `rango_edad` (ver `docs/edad_y_oferta.md`) |
 | | `segmento`, `ciudad`, `canal_adquisicion`, `plataforma_principal` | Categóricas del CRM (ciudad normalizada) |
 | Contrato | `plan`, `precio_plan` | Plan vigente al corte y su precio mensual vigente |
 | | `dias_en_plan_actual`, `n_cambios_plan`, `bajo_de_plan_antes` | Permanencia en el plan e historial de cambios |

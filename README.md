@@ -49,10 +49,11 @@ registra los experimentos en MLflow (local, `sqlite:///mlflow.db`, sin servidor)
 │   ├── negocio.py          Regla de contacto y valor neto de la decisión
 │   ├── modelado.py         15 modelos, validación temporal, calibración, ensamble, MLflow
 │   ├── storytelling.py     Genera storytelling.html
-│   ├── experimento_*.py    Anotaciones: cortes adicionales y frecuencia de actualización
+│   ├── experimento_*.py    Anotaciones: cortes adicionales, frecuencia, regularización y edad
+│   ├── oferta.py           Edad, ciudad y palanca de oferta de la lista de llamadas (solo agregados)
 │   ├── pipeline.py         Orquestador bronze → silver → gold → calidad
 │   └── recursos/           Sets de validación del NLP (sin datos de clientes)
-├── notebooks/              Detalle por fase: 01 calidad · 02 NLP · 03 modelos
+├── notebooks/              Detalle por fase: 01 calidad · 02 NLP · 03 modelos · 04 edad y oferta
 └── docs/                   Catálogo de calidad, diccionario de variables, estado vs enunciado
 ```
 
@@ -67,6 +68,10 @@ registra los experimentos en MLflow (local, `sqlite:///mlflow.db`, sin servidor)
   **valor neto de la decisión**, no por AUC.
 - **Decisión.** Contactar si `p > 25.000 / (0,40 × 12 × precio del plan)`. Por política, no se vuelve a contactar a
   quien ya recibió una oferta de retención (costo documentado; reversible en `config.py`).
+- **Revisión posterior: edad y oferta.** La edad exacta no le aporta valor a la decisión (rangos de edad o quitarla
+  empatan con el modelo entregado) y es lo que más facilita reidentificar a un cliente; en la próxima versión pasaría
+  a rangos desde silver. La edad y la ciudad tampoco cambian los motivos de baja, así que la oferta se segmenta por la
+  señal del cliente (palanca) y no por su edad. Ver `docs/edad_y_oferta.md`.
 
 ## Ejecución local (opcional)
 ```bash

@@ -59,6 +59,7 @@ Leyenda: ✅ hecho · ➖ opcional, no incluido
 - ✅ No recontactar a quien ya recibió una oferta (costo medido y documentado).
 - ✅ Hallazgo abierto: Android 5.4.0.
 - ✅ Frecuencia: reentrenar trimestral (o por alarma), puntuar mensual.
+- ✅ Revisión posterior (2026-12-01): edad en rangos sin pérdida de valor y oferta por palanca, no por edad ni ciudad (`docs/edad_y_oferta.md`). No cambia lo entregado.
 - **Plazo:** la entrega se retrasó respecto a los 2 días del enunciado por un motivo de fuerza mayor; se comunica al enviar el enlace.
 
 ## Posibles mejoras (fuera del alcance entregado)
@@ -66,6 +67,7 @@ Leyenda: ✅ hecho · ➖ opcional, no incluido
 - Modelo de alerta temprana sin variables tardías (contacto previo, ticket de cancelación), para llamar antes de que el cliente pida irse.
 - Ajuste de hiperparámetros con validación anidada (GroupKFold dentro, origen móvil fuera).
 - Grupo de control en la campaña para medir el efecto real de la oferta.
+- Pasar la edad a rangos desde silver (validado en `experimento_edad.py`; no se aplicó para no mover las predicciones entregadas).
 
 ## Comandos útiles
 
@@ -75,5 +77,7 @@ cd prueba-conecta
 .venv/Scripts/python.exe -m conecta.storytelling            # regenera storytelling.html
 .venv/Scripts/python.exe -m conecta.experimento_frecuencia  # simulación de frecuencia de actualización
 .venv/Scripts/python.exe -m conecta.experimento_elasticnet   # Ridge vs Lasso vs Elastic Net
+.venv/Scripts/python.exe -m conecta.experimento_edad        # edad exacta vs rangos vs sin edad + k-anonimato
+.venv/Scripts/python.exe -m conecta.oferta                  # edad, ciudad y palanca de oferta (agregados)
 .venv/Scripts/mlflow.exe ui --backend-store-uri sqlite:///mlflow.db
 ```
